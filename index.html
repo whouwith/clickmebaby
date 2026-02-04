@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valentine for Julia 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #ffd6ea; /* softer pink */
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    overflow-x: hidden;
+    color: #ff4d88;
+  }
+
+  .container {
+    padding-top: 60px;
+    max-width: 400px;
+    margin: 0 auto;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  h1 {
+    font-size: 24px;
+    line-height: 1.4;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  /* Aspect ratio container to reserve space */
+  .mort-wrapper {
+    position: relative;
+    width: 33vw;
+    max-width: 350px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 40px;
+  }
+
+  .mort-img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: bounce 2s infinite;
+    transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
+    z-index: 1;
+  }
+
+  #mort-happy {
+    opacity: 0;
+    z-index: 0;
+  }
+
+  .mort-happy-active {
+    opacity: 1 !important;
+    z-index: 2 !important;
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 20px #ff66b2);
+    animation: jump 0.6s ease;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes jump {
+    0% { transform: translateY(0) scale(1.2); }
+    50% { transform: translateY(-25px) scale(1.2); }
+    100% { transform: translateY(0) scale(1.2); }
+  }
+
+  button {
+    font-size: 18px;
+    padding: 14px 30px;
+    margin: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .yes {
+    background: #ff66b2;
+    color: white;
+    transition: transform 0.3s;
+  }
+
+  .yes:hover {
+    transform: scale(1.25);
+  }
+
+  .no {
+    background: #ccc;
+    color: #666;
+    position: absolute;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 18px;
+    animation: floatUp 5s linear infinite;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+  }
+
+  .firework {
+    position: absolute;
+    font-size: 24px;
+    animation: explode 1.2s ease-out forwards;
+  }
+
+  @keyframes explode {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  #loveScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #ffd6ea;
+    z-index: 10;
+    padding: 40px 20px;
+  }
+
+  #loveScreen h1 {
+    font-size: 30px;
+    color: #ff4d88;
+  }
+
+  #loveScreen h2 {
+    margin-bottom: 8px;
+  }
+
+  #secret {
+    opacity: 0;
+    font-size: 18px;
+    color: #ff4d88;
+    margin-top: 12px;
+    transition: opacity 1s ease;
+  }
+
+  /* Kitty Kiss GIF on love screen */
+  #kitty-kiss {
+    margin-top: 2cm;
+    width: 150px;
+    height: auto;
+  }
+
+  /* Mobile Responsive Styles */
+  @media (max-width: 480px) {
+    .container {
+      max-width: 90vw;
+      padding-left: 15px;
+      padding-right: 15px;
+      padding-top: 40px;
+    }
+
+    h1 {
+      font-size: 20px;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .mort-wrapper {
+      width: 50vw;
+      max-width: 280px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 16px;
+      padding: 14px 28px;
+      margin: 8px 10px;
+    }
+
+    #loveScreen {
+      padding: 30px 15px;
+    }
+
+    #loveScreen h1 {
+      font-size: 26px;
+    }
+
+    #secret {
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    #kitty-kiss {
+      width: 120px;
+      margin-top: 1.5cm;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="mort-wrapper">
+    <img
+      src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnozc3B6Nm5ycDhsZ3EyaXZnYnppa2w1cXU0enhxcDZwZ3oweG9zYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/TxqdI1WbB554I/giphy.gif"
+      class="mort-img"
+      id="mort-sad"
+      alt="Sad Mort"
+      loading="lazy"
+    />
+    <img
+      src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzVueGdmMXNuOTUycHM0OThuOWFkZ2VuZnNuazFjNmJxcHk3aGhpOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/VbKLOdvCxBFNZpYvhL/giphy.gif"
+      class="mort-img"
+      id="mort-happy"
+      alt="Happy Mort"
+      loading="lazy"
+    />
+  </div>
+
+  <h2>Cześć, moja królowa Julia,</h2>
+  <h1 id="question"></h1>
+
+  <button class="yes" onclick="sayYes()">Yes</button>
+  <button class="no" onmouseover="runAway(this)">No</button>
+
+  <div id="secret">Pretty pretty pretty please 🥺💖</div>
+</div>
+
+<div id="loveScreen">
+  <h1>💖 JULIA 💖</h1>
+  <h2>You just made my heart so happy 💙</h2>
+  <h2>I can't wait spending Valentine’s day with U 😘</h2>
+  <h2>Thank you for saying yes ❤️</h2>
+
+  <!-- Kitty Kiss GIF -->
+  <img 
+    id="kitty-kiss"
+    src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExYzl0MTNlbzR2bHFwNXRpM3Qzc3I1dTluZTd3a3NwNWhmdGV3MGhxeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W1hd3uXRIbddu/giphy.gif" 
+    alt="Kitty Kiss GIF"
+  />
+</div>
+
+<audio id="music" preload="auto">
+  <source
+    src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3b8e7c6d16.mp3"
+    type="audio/mpeg"
+  />
+</audio>
+
+<script>
+  const text = "Will you be my valentine babe?";
+  let i = 0;
+  const el = document.getElementById("question");
+
+  const typing = setInterval(() => {
+    el.textContent += text[i];
+    i++;
+    if (i >= text.length) clearInterval(typing);
+  }, 70);
+
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.color = ["#ff4d88", "#ff66b2", "#ff99cc"][
+      Math.floor(Math.random() * 3)
+    ];
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+
+  function runAway(btn) {
+    btn.style.left = Math.random() * 80 + "vw";
+    btn.style.top = Math.random() * 80 + "vh";
+  }
+
+  setTimeout(() => {
+    document.getElementById("secret").style.opacity = 1;
+  }, 8000);
+
+  function sayYes() {
+    document.getElementById("loveScreen").style.display = "block";
+    document.getElementById("music").play();
+
+    const sad = document.getElementById("mort-sad");
+    const happy = document.getElementById("mort-happy");
+    sad.style.opacity = 0;
+    happy.classList.add("mort-happy-active");
+  }
+</script>
+
+</body>
+</html>
